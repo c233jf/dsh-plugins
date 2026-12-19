@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Account balance badge",
+    "description": "Shows the DeepSeek account balance in the ambient row below the message composer, beside the context meter. The badge refreshes every 60 seconds, when the window regains focus, and when the account changes. It stays hidden while signed out and shows a dash when the balance cannot be read. Read-only: it never changes the account or starts a payment."
+  }
+}

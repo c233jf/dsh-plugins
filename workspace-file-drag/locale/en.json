@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workspace file drag",
+    "description": "Drag a file or folder row from the workspace file tree, or an open file's tab in the right sidebar, onto the message composer to add the same @path reference the @ menu inserts. Open the Files view in the right sidebar, or a file preview's navigator, press a row and drop it on the composer capsule; or press an open file tab's title and drop it on the composer capsule. The draft gains that entry's reference chip, ready to send, and the caret returns to the composer so you can keep typing. In the sent message a file opens in the sidebar when clicked, and a folder shows as a folder chip. The reference lands at the composer's caret, or at the end of the draft when the editor holds no selection. Clicking a row or tab still opens or selects that file, dropping anywhere else does nothing, and the @ menu remains the keyboard path."
+  }
+}
