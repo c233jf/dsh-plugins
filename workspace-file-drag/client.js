@@ -335,6 +335,7 @@ window.__ModuleLoader__.load({
           startX: event.clientX,
           startY: event.clientY,
           intercepted: false,
+          dockReleased: false,
         }
       }
 
@@ -348,12 +349,16 @@ window.__ModuleLoader__.load({
           const card = cardAt(event.clientX, event.clientY)
           if (card === null) return
           drag.intercepted = true
+          drag.dockReleased = true
+          // A release can still reach the docking kit's window listeners, so
+          // cancel its gesture now instead of only when the pointer is released.
+          abandonDockDrag(drag.pointerId)
           event.stopPropagation()
           setHovered(card)
           return
         }
         // After the composer claims the gesture, the docking kit must not see
-        // further moves, or releasing over the composer would float the tab.
+        // further moves.
         event.stopPropagation()
         setHovered(cardAt(event.clientX, event.clientY))
       }
@@ -413,7 +418,7 @@ window.__ModuleLoader__.load({
         try {
           if (port !== undefined) port.insert(drag.entry)
         } finally {
-          abandonDockDrag(event.pointerId)
+          if (!drag.dockReleased) abandonDockDrag(event.pointerId)
         }
       }
       const onPointerCancel = (event) => {

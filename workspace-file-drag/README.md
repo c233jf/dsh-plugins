@@ -21,7 +21,8 @@ recognized reference.
 The tabs across the top of the right sidebar name the files open in this
 Session. Press the primary button on a file tab's title, drag it onto the
 composer capsule, and release: the composer gains that file's reference chip,
-and the tab stays open. The close button on a tab is not a drag handle.
+and the tab stays open in its strip. The close button on a tab is not a drag
+handle.
 
 The tabs keep their own gestures inside the sidebar: dragging a tab within the
 strip still reorders it, and dragging it elsewhere still floats it as before.
